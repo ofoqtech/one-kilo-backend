@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -13,7 +14,7 @@ class RegionResource extends JsonResource
             'id' => $this->id,
             'governorate_id' => $this->governorate_id,
             'name' => $this->name,
-            'shipping_price' => round((float) $this->shipping_price, 2),
+            'shipping_price' => Setting::isFreeDeliveryActive() ? 0.0 : round((float) $this->shipping_price, 2),
             'status' => (bool) $this->status,
         ];
     }

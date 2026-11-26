@@ -8,6 +8,7 @@ use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Coupon;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Repositories\Api\Commerce\AddressRepository;
 use App\Repositories\Api\Commerce\CartRepository;
 use App\Repositories\Api\Commerce\CouponRepository;
@@ -243,7 +244,9 @@ class CheckoutService
     {
         $subtotal = round($cart->subtotal(), 2);
         $discountAmount = $coupon ? $coupon->calculateDiscount($subtotal) : 0.0;
-        $deliveryFeeBeforeDiscount = round((float) ($address->region?->shipping_price ?? 0), 2);
+        $deliveryFeeBeforeDiscount = Setting::isFreeDeliveryActive()
+            ? 0.0
+            : round((float) ($address->region?->shipping_price ?? 0), 2);
         $deliveryDiscount = $coupon ? $coupon->calculateDeliveryDiscount($deliveryFeeBeforeDiscount) : 0.0;
         $deliveryFee = round(max($deliveryFeeBeforeDiscount - $deliveryDiscount, 0), 2);
         $total = round(max($subtotal - $discountAmount + $deliveryFee, 0), 2);

@@ -132,6 +132,7 @@ Route::group([
         Route::get('abouts',              [SettingsController::class, 'aboutSetting'])->middleware('can:settings')->name('about.setting');
         Route::get('faqs',                [SettingsController::class, 'faqs'])->middleware('can:settings')->name('faqs.setting');
         Route::get('workingHours',                [SettingsController::class, 'workingHours'])->middleware('can:settings')->name('workingHours.setting');
+        Route::get('free-delivery',               [SettingsController::class, 'freeDelivery'])->middleware('can:settings')->name('freeDelivery.setting');
         Route::get('privacy',             [SettingsController::class, 'privacy'])->middleware('can:settings')->name('privacy.setting');
         Route::get('terms',               [SettingsController::class, 'terms'])->middleware('can:settings')->name('terms.setting');
         ############################### End settings Routes ############################################

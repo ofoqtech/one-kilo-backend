@@ -38,6 +38,11 @@ class SettingsController extends Controller
         return view('dashboard.settings.workingHours.index');
     } //End workingHours method
 
+    public function freeDelivery()
+    {
+        return view('dashboard.settings.free-delivery.index');
+    } //End freeDelivery method
+
     public function privacy()
     {
         return view('dashboard.settings.privacy.index');

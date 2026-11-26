@@ -225,6 +225,13 @@
                                     data-i18n="Roles">{{ __('dashboard.workingHours-settings') }}</span></a>
                         </li>
                     </ul>
+                    <ul class="menu-content">
+                        <li><a class="@yield('freeDelivery-active') d-flex align-items-center"
+                               href="{{ route('dashboard.freeDelivery.setting') }}"><i class="fa-solid fa-circle"></i><span
+                                    class="menu-item text-truncate"
+                                    data-i18n="Roles">{{ __('dashboard.free-delivery-settings') }}</span></a>
+                        </li>
+                    </ul>
                 </li>
             @endcan
 

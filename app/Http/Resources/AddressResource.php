@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -28,7 +29,7 @@ class AddressResource extends JsonResource
             'region' => $this->region ? [
                 'id' => $this->region->id,
                 'name' => $this->region->name,
-                'shipping_price' => round((float) $this->region->shipping_price, 2),
+                'shipping_price' => Setting::isFreeDeliveryActive() ? 0.0 : round((float) $this->region->shipping_price, 2),
             ] : null,
             'city' => $this->city,
             'area' => $this->area,
