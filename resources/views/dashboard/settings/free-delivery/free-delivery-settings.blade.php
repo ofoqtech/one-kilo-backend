@@ -32,6 +32,19 @@
         @include('dashboard.includes.error', ['property' => 'free_delivery_days'])
     </div>
 
+    <hr>
+
+    <div class="mb-3 col-md-4">
+        <label class="col-form-label fw-semibold">{{ __('dashboard.free-delivery-min-order-amount') }}</label>
+        <div class="input-group">
+            <input type="number" step="0.01" min="0" wire:model="free_delivery_min_order_amount"
+                   class="form-control" placeholder="{{ __('dashboard.free-delivery-min-order-amount-placeholder') }}">
+            <span class="input-group-text">{{ __('dashboard.currency') }}</span>
+        </div>
+        <small class="text-muted">{{ __('dashboard.free-delivery-min-order-amount-hint') }}</small>
+        @include('dashboard.includes.error', ['property' => 'free_delivery_min_order_amount'])
+    </div>
+
     <button type="button" wire:click="save" class="btn btn-primary waves-effect">
         {{ __('dashboard.save') }}
     </button>

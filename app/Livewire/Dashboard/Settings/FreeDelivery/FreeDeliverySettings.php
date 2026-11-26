@@ -11,12 +11,17 @@ class FreeDeliverySettings extends Component
 
     public array $free_delivery_days = [];
 
+    public string $free_delivery_min_order_amount = '';
+
     public function mount(): void
     {
         $settings = Setting::first();
 
         $this->free_delivery_enabled = (bool) ($settings->free_delivery_enabled ?? false);
         $this->free_delivery_days = $settings->free_delivery_days ?? [];
+        $this->free_delivery_min_order_amount = $settings?->free_delivery_min_order_amount !== null
+            ? (string) $settings->free_delivery_min_order_amount
+            : '';
     }
 
     public function rules(): array
@@ -25,6 +30,7 @@ class FreeDeliverySettings extends Component
             'free_delivery_enabled' => ['required', 'boolean'],
             'free_delivery_days' => ['array'],
             'free_delivery_days.*' => ['integer', 'between:0,6'],
+            'free_delivery_min_order_amount' => ['nullable', 'numeric', 'min:0'],
         ];
     }
 
@@ -44,9 +50,12 @@ class FreeDeliverySettings extends Component
             return;
         }
 
+        $minAmount = trim($this->free_delivery_min_order_amount);
+
         $settings->update([
             'free_delivery_enabled' => $this->free_delivery_enabled,
             'free_delivery_days' => $this->free_delivery_days,
+            'free_delivery_min_order_amount' => $minAmount === '' ? null : round((float) $minAmount, 2),
         ]);
 
         $this->dispatch('notify', type: 'success', message: __('dashboard.update-successfully'));

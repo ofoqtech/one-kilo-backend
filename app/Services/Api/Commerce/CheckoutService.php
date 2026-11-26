@@ -244,7 +244,7 @@ class CheckoutService
     {
         $subtotal = round($cart->subtotal(), 2);
         $discountAmount = $coupon ? $coupon->calculateDiscount($subtotal) : 0.0;
-        $deliveryFeeBeforeDiscount = Setting::isFreeDeliveryActive()
+        $deliveryFeeBeforeDiscount = Setting::isFreeDeliveryActive($subtotal)
             ? 0.0
             : round((float) ($address->region?->shipping_price ?? 0), 2);
         $deliveryDiscount = $coupon ? $coupon->calculateDeliveryDiscount($deliveryFeeBeforeDiscount) : 0.0;
