@@ -52,6 +52,8 @@ class KashierHttpClient
     {
         $this->assertGetSessionConfigured();
 
+        $sessionId = $this->normalizeSessionId($sessionId);
+
         $url = rtrim($this->baseUrl(), '/') . '/v3/payment/sessions/' . urlencode($sessionId) . '/payment';
 
         try {
@@ -84,6 +86,19 @@ class KashierHttpClient
         }
 
         return (array) ($response->json() ?? []);
+    }
+
+    /**
+     * Kashier's create-session response can echo the client secret appended to
+     * the session id as "{sessionId}#{clientSecret}" (seen in the internal
+     * `_id` field). Only the part before "#" is ever a valid sessionId per
+     * Kashier's docs — the "#" belongs to the hosted sessionUrl's fragment,
+     * never to the id itself. Stripping it here also repairs any payment whose
+     * session_id was stored with the compound value before this fix.
+     */
+    protected function normalizeSessionId(string $sessionId): string
+    {
+        return explode('#', $sessionId, 2)[0];
     }
 
     protected function baseUrl(): string

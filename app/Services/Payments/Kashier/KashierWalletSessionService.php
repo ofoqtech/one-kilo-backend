@@ -110,17 +110,20 @@ class KashierWalletSessionService
     protected function extractSessionId(array $response): ?string
     {
         $candidates = [
-            data_get($response, '_id'),
             data_get($response, 'sessionId'),
-            data_get($response, 'session.id'),
             data_get($response, 'data.sessionId'),
+            data_get($response, 'session.id'),
             data_get($response, 'data.session.id'),
+            data_get($response, '_id'),
             data_get($response, 'id'),
         ];
 
         foreach ($candidates as $value) {
             if (is_string($value) && $value !== '') {
-                return $value;
+                // Kashier's `_id` (and occasionally other fallback fields) can echo
+                // "{sessionId}#{clientSecret}" — only the part before "#" is the
+                // real session id; the rest belongs to the sessionUrl fragment.
+                return explode('#', $value, 2)[0];
             }
         }
 
